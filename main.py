@@ -67,7 +67,7 @@ class Backend(QObject):
         if not packages:
             return ""
         pkgs = " ".join(packages)
-        return f"yay -S {pkgs}"
+        return f"yay --repo -S {pkgs}"
 
 
 def main():
