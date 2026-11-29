@@ -3,10 +3,13 @@
 # Project: Manjaro / CachyOS Hello UI/UX Concept Mockup
 
 import json
+import shlex
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import Property, QObject, QUrl, Slot
+from PySide6.QtCore import Property, QObject, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QFont, QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuickControls2 import QQuickStyle
@@ -70,6 +73,35 @@ class Backend(QObject):
         return f"yay --repo -S {pkgs}"
 
 
+class AppLauncher(QObject):
+    statusChanged = Signal(str)
+
+    @Slot(str)
+    def runCommand(self, command: str) -> None:
+        args = shlex.split(command.strip())
+        if not args:
+            self.statusChanged.emit("Empty command")
+            return
+
+        executable = shutil.which(args[0])
+        if not executable:
+            self.statusChanged.emit(f"Command not found in PATH: {args[0]}")
+            return
+
+        args[0] = executable
+
+        try:
+            subprocess.Popen(
+                args,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+            self.statusChanged.emit(f"Launched: {command}")
+        except Exception as exc:
+            self.statusChanged.emit(f"Error launching '{command}': {exc}")
+
+
 def main():
     QQuickStyle.setStyle("Basic")
     app = QGuiApplication(sys.argv)
@@ -87,6 +119,9 @@ def main():
     engine.rootContext().setContextProperty("defaultSolidMode", solid_mode)
     engine.rootContext().setContextProperty("defaultGlassOpacity", glass_opacity)
     engine.rootContext().setContextProperty("defaultGlassBlur", glass_blur)
+    
+    launcher = AppLauncher()
+    engine.rootContext().setContextProperty("appLauncher", launcher)
 
     qml_file = BASE_DIR / "ui" / "Main.qml"
     engine.load(QUrl.fromLocalFile(str(qml_file)))
