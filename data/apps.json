@@ -22,7 +22,7 @@
       "apps": [
         { "id": "vscodium-bin", "icon": "📝", "name": "VSCodium", "desc": "Telemetry-free VS Code build", "proprietary": false },
         { "id": "zed", "icon": "⚡", "name": "Zed", "desc": "High-performance modern code editor", "proprietary": false },
-        { "id": "kdevelop", "icon": "🛠️", "name": "KDevelop", "desc": "Feature-rich KDE IDE", "proprietary": false }
+        { "id": "lazarus lazarus-qt6 qt6pas", "icon": "🛠️", "name": "Lazarus IDE", "desc": "Free Pascal, Object Pascal, Lazarus IDE and Qt6 binding library", "proprietary": false }
       ]
     },
     {
@@ -35,6 +35,7 @@
         { "id": "0ad", "icon": "⛪", "name": "0 A.D.", "desc": "Real-time strategy", "proprietary": false },
         { "id": "quake ironwail", "icon": "👿", "name": "LibreQuake", "desc": "Open source Quake remake", "proprietary": false },
         { "id": "wesnoth", "icon": "⚔", "name": "Batttle for Wesnoth", "desc": "Turn-based strategy game with a high fantasy theme", "proprietary": false },
+        { "id": "rvgl-basic", "icon": "⚡", "name": "RVGL", "desc": "Rewrite of Re-Volt, popular R/C car racing game from 1999", "proprietary": false },
         { "id": "supertuxkart", "icon": "🏎️", "name": "SuperTuxKart", "desc": "Classic FOSS 3D kart racer", "proprietary": false }
       ]
     }
