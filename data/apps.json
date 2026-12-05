@@ -1,5 +1,13 @@
 {
   "categories": [
+        {
+        "name": "System",
+        "emoji": "🛠️",
+        "apps": [
+        { "id": "manjaro-printer", "icon": "🖨️", "name": "Printing support", "desc": "Meta package for complete printing support", "proprietary": false },
+        { "id": "rustdesk-bin", "icon": "💻️", "name": "Rustdesk", "desc": "Remote Desktop, an alternative to TeamViewer", "proprietary": false }
+        ]
+    },
     {
       "name": "Creative",
       "emoji": "🎨",
