@@ -5,6 +5,7 @@
         "emoji": "🛠️",
         "apps": [
         { "id": "manjaro-printer", "icon": "🖨️", "name": "Printing support", "desc": "Meta package for complete printing support", "proprietary": false },
+        { "id": "doublecmd-qt6", "icon": "💢️", "name": "Double Commander", "desc": "Dual-pane file manager, inspired by Total Commander", "proprietary": false },
         { "id": "rustdesk-bin", "icon": "💻️", "name": "Rustdesk", "desc": "Remote Desktop, an alternative to TeamViewer", "proprietary": false }
         ]
     },
